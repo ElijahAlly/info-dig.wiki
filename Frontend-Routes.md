@@ -4,7 +4,7 @@ This table outlines the frontend routes for [info-dig.com](https://info-dig.com)
 ***
 
 
-## Frontend Routes Table
+### Frontend Routes Table
 
 | Route | Page Description | Functionality |
 |-------|------------------|---------------|
