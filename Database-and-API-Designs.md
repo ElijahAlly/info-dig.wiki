@@ -1,6 +1,8 @@
-Below is a summary of the database and server designs for the various components of [info-dig.com](https://info-dig.com)
+Below are the database and server designs for the various components of [info-dig.com](https://info-dig.com)
 
-### Database Design
+***
+
+## Database Design
 
 #### Statements Table
 | Column Name | Data Type | Description |
@@ -60,9 +62,8 @@ Below is a summary of the database and server designs for the various components
 | created_at | Timestamp | Creation date and time |
 | updated_at | Timestamp | Last update date and time |
 
-### Server Design
 
-#### API Endpoints
+## API Endpoints
 
 ##### Statements API
 - `GET /statements`: Retrieve all statements.
