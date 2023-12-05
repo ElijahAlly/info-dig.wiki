@@ -4,63 +4,70 @@ Below are the database and server designs for the various components of [info-di
 
 ## Database Design
 
+Here's the updated database design with the addition of a default value column for each table, as well as the new fields for the "proposals" and "statements" tables as per your specifications.
+
+### Updated Database Design
+
 #### Statements Table
-| Column Name | Data Type | Description | Unique | Required |
-|-------------|-----------|-------------|--------|----------|
-| statement_id | Integer (Primary Key) | Unique identifier for each statement | false | false |
-| user_id | Integer (Foreign Key) | Identifier for the user who posted the statement | false | true |
-| content | Text | The actual statement | false | true |
-| context | Text | Additional context or description | false | false |
-| status | Enum ('Proven Truth', 'In Question', 'Not True') | Status of the statement | false | false |
-| created_at | Timestamp | Creation date and time | false | true |
-| updated_at | Timestamp | Last update date and time | false | true |
+| Column Name | Data Type | Description | Unique | Required | Default Value |
+|-------------|-----------|-------------|--------|----------|---------------|
+| statement_id | Integer (Primary Key) | Unique identifier for each statement | false | true | None |
+| user_id | Integer (Foreign Key) | Identifier for the user who posted the statement | false | true | None |
+| content | Text | The actual statement | false | true | None |
+| context | Text | Additional context or description | false | false | None |
+| public_rating | Enum ('Proven Truth', 'In Question', 'Not True') | Public rating of the statement | false | false | None |
+| our_rating | Enum ('Proven Truth', 'In Question', 'Not True') | Our rating of the statement | false | false | None |
+| created_at | Timestamp | Creation date and time | false | true | Current Timestamp |
+| updated_at | Timestamp | Last update date and time | false | true | Current Timestamp |
 
 #### Proposals Table
-| Column Name | Data Type | Description | Unique | Required |
-|-------------|-----------|-------------|--------|----------|
-| proposal_id | Integer (Primary Key) | Unique identifier for each proposal | true | true |
-| user_id | Integer (Foreign Key) | Identifier for the user who created the proposal | false | true |
-| title | Text | Title of the proposal | false | false |
-| description | Text | Detailed description of the proposal | false | false |
-| status | Enum ('Active', 'Under Review') | Status of the proposal | false | false |
-| created_at | Timestamp | Creation date and time | false | true |
-| updated_at | Timestamp | Last update date and time | false | true |
+| Column Name | Data Type | Description | Unique | Required | Default Value |
+|-------------|-----------|-------------|--------|----------|---------------|
+| proposal_id | Integer (Primary Key) | Unique identifier for each proposal | true | true | None |
+| user_id | Integer (Foreign Key) | Identifier for the user who created the proposal | false | true | None |
+| title | Text | Title of the proposal | false | true | None |
+| description | Text | Detailed description of the proposal | false | true | None |
+| status | Enum ('Active', 'Under Review') | Status of the proposal | false | false | 'Active' |
+| yeas | Integer | Number of affirmative votes | false | true | 0 |
+| nays | Integer | Number of negative votes | false | true | 0 |
+| created_at | Timestamp | Creation date and time | false | true | Current Timestamp |
+| updated_at | Timestamp | Last update date and time | false | true | Current Timestamp |
 
 #### Campaigns Table
-| Column Name | Data Type | Description | Unique | Required |
-|-------------|-----------|-------------|--------|----------|
-| campaign_id | Integer (Primary Key) | Unique identifier for each campaign | true | true |
-| organization_id | Integer (Foreign Key) | Identifier for the organization running the campaign | false | true |
-| title | Text | Title of the campaign | false | false |
-| description | Text | Detailed description of the campaign | false | false |
-| status | Enum ('Under-Review', 'Rejected', 'Ongoing', 'Completed') | Status of the campaign | false | false |
-| goal_amount | Decimal | Funding goal for the campaign | false | true |
-| current_amount | Decimal | Current amount raised | false | true |
-| start_date | Date | Start date of the campaign | false | true |
-| end_date | Date | End date of the campaign | false | false |
+| Column Name | Data Type | Description | Unique | Required | Default Value |
+|-------------|-----------|-------------|--------|----------|---------------|
+| campaign_id | Integer (Primary Key) | Unique identifier for each campaign | true | true | None |
+| organization_id | Integer (Foreign Key) | Identifier for the organization running the campaign | false | true | None |
+| title | Text | Title of the campaign | false | true | None |
+| description | Text | Detailed description of the campaign | false | true | None |
+| status | Enum ('Under-Review', 'Rejected', 'Ongoing', 'Completed') | Status of the campaign | false | false | 'Under-Review' |
+| goal_amount | Decimal | Funding goal for the campaign | false | true | None |
+| current_amount | Decimal | Current amount raised | false | true | 0.00 |
+| start_date | Date | Start date of the campaign | false | true | None |
+| end_date | Date | End date of the campaign | false | false | None |
 
 #### Users Table
-| Column Name | Data Type | Description | Unique | Required |
-|-------------|-----------|-------------|--------|----------|
-| user_id | Integer (Primary Key) | Unique identifier for each user | true | true |
-| email | Text | User's email address | true | true |
-| phone_number | Text | User's phone number | true | false |
-| email_verified | Boolean | Flag indicating if the email is verified | false | true |
-| phone_verified | Boolean | Flag indicating if the phone number is verified | false | true |
-| auth_token | Text | Token used for authentication | true | true |
-| created_at | Timestamp | Creation date and time | false | true |
-| updated_at | Timestamp | Last update date and time | false | true |
+| Column Name | Data Type | Description | Unique | Required | Default Value |
+|-------------|-----------|-------------|--------|----------|---------------|
+| user_id | Integer (Primary Key) | Unique identifier for each user | true | true | None |
+| email | Text | User's email address | true | true | None |
+| phone_number | Text | User's phone number | true | false | None |
+| email_verified | Boolean | Flag indicating if the email is verified | false | true | false |
+| phone_verified | Boolean | Flag indicating if the phone number is verified | false | true | false |
+| auth_token | Text | Token used for authentication | true | true | None |
+| created_at | Timestamp | Creation date and time | false | true | Current Timestamp |
+| updated_at | Timestamp | Last update date and time | false | true | Current Timestamp |
 
 #### Organizations Table
-| Column Name | Data Type | Description | Unique | Required |
-|-------------|-----------|-------------|--------|----------|
-| organization_id | Integer (Primary Key) | Unique identifier for each organization | true | true |
-| name | Text | Name of the organization | true | true |
-| description | Text | Brief description of the organization | false | false |
-| contact_email | Text | Contact email for the organization | true | true |
-| contact_phone | Text | Contact phone number for the organization | true | false |
-| created_at | Timestamp | Creation date and time | false | true |
-| updated_at | Timestamp | Last update date and time | false | true |
+| Column Name | Data Type | Description | Unique | Required | Default Value |
+|-------------|-----------|-------------|--------|----------|---------------|
+| organization_id | Integer (Primary Key) | Unique identifier for each organization | true | true | None |
+| name | Text | Name of the organization | true | true | None |
+| description | Text | Brief description of the organization | false | false | None |
+| contact_email | Text | Contact email for the organization | true | true | None |
+| contact_phone | Text | Contact phone number for the organization | true | false | None |
+| created_at | Timestamp | Creation date and time | false | true | Current Timestamp |
+| updated_at | Timestamp | Last update date and time | false | true | Current Timestamp |
 
 
 ## API Endpoints
