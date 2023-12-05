@@ -1,6 +1,8 @@
-Here's a table outlining the frontend routes for your web application "info-dig.com". These routes correspond to the different pages and functionalities as per your app's design.
+This table outlines the frontend routes for [info-dig.com](https://info-dig.com)
 
-### Frontend Routes Table
+***
+
+## Frontend Routes Table
 
 | Route | Page Description | Functionality |
 |-------|------------------|---------------|
@@ -18,5 +20,3 @@ Here's a table outlining the frontend routes for your web application "info-dig.
 | `/register` | Registration Page | Page for new users to register, with email and phone number validation |
 | `/profile` | User Profile Page | User's personal profile page, showing their activity, settings, and contributions |
 | `/settings` | Settings Page | User settings for account management, including device management and security options |
-
-This table maps out the core navigational structure of your web application, providing a clear guide for the frontend development team. Each route is tied to a specific page and its core functionality, ensuring a structured and user-friendly experience.
