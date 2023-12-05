@@ -4,10 +4,6 @@ Below are the database and server designs for the various components of [info-di
 
 ## Database Design
 
-Here's the updated database design with the addition of a default value column for each table, as well as the new fields for the "proposals" and "statements" tables as per your specifications.
-
-### Updated Database Design
-
 #### Statements Table
 | Column Name | Data Type | Description | Unique | Required | Default Value |
 |-------------|-----------|-------------|--------|----------|---------------|
