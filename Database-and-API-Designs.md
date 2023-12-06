@@ -2,6 +2,17 @@ Below are the database and server designs for the various components of [info-di
 
 ***
 
+### To implement in the future (ordered by priority): 
+###### DB backups:
+> * Ensure that backup files are not only being created, but are also valid. Regularly test restoring from backup to confirm that the process works correctly.
+> * For added security, store backups offsite (like in cloud storage, or multiple devices) to protect against local hardware failures.
+
+###### Something Else:
+> * ...
+
+***
+
+
 ## Database Design
 
 #### Statements Table
