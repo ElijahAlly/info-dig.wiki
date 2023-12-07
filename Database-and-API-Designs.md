@@ -34,7 +34,7 @@ Below are the database and server designs for the various components of [info-di
 | user_id | Integer (Foreign Key) | Identifier for the user who created the proposal | false | true | None |
 | title | Text | Title of the proposal | false | true | None |
 | description | Text | Detailed description of the proposal | false | true | None |
-| status | Enum ('Active', 'Under Review') | Status of the proposal | false | false | 'Active' |
+| status | Enum ('Under_Review', 'Rejected', 'Active', 'Completed') | Status of the proposal | false | false | 'Active' |
 | yeas | Integer | Number of affirmative votes | false | true | 0 |
 | nays | Integer | Number of negative votes | false | true | 0 |
 | created_at | Timestamp | Creation date and time | false | true | Current Timestamp |
@@ -47,7 +47,7 @@ Below are the database and server designs for the various components of [info-di
 | organization_id | Integer (Foreign Key) | Identifier for the organization running the campaign | false | true | None |
 | title | Text | Title of the campaign | false | true | None |
 | description | Text | Detailed description of the campaign | false | true | None |
-| status | Enum ('Under-Review', 'Rejected', 'Ongoing', 'Completed') | Status of the campaign | false | false | 'Under-Review' |
+| status | Enum ('Under_Review', 'Rejected', 'Active', 'Completed') | Status of the campaign | false | false | 'Under-Review' |
 | goal_amount | Decimal | Funding goal for the campaign | false | true | None |
 | current_amount | Decimal | Current amount raised | false | true | 0.00 |
 | start_date | Date | Start date of the campaign | false | true | None |
