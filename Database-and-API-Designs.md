@@ -22,8 +22,8 @@ Below are the database and server designs for the various components of [info-di
 | user_id | Integer (Foreign Key) | Identifier for the user who posted the statement | false | true | None |
 | content | Text | The actual statement | false | true | None |
 | context | Text | Additional context or description | false | false | None |
-| public_rating | Enum ('Proven Truth', 'In Question', 'Not True') | Public rating of the statement | false | false | None |
-| our_rating | Enum ('Proven Truth', 'In Question', 'Not True') | Our rating of the statement | false | false | None |
+| public_rating | Enum ('Proven_Truth', 'In_Question', 'Not_True') | Public rating of the statement | false | false | None |
+| our_rating | Enum ('Proven_Truth', 'In_Question', 'Not_True') | Our rating of the statement | false | false | None |
 | created_at | Timestamp | Creation date and time | false | true | Current Timestamp |
 | updated_at | Timestamp | Last update date and time | false | true | Current Timestamp |
 
