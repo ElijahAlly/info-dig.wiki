@@ -22,8 +22,8 @@ Below are the database and server designs for the various components of [info-di
 | user_id | Integer (Foreign Key) | Identifier for the user who posted the statement | false | true | None |
 | content | Text | The actual statement | false | true | None |
 | context | Text | Additional context or description | false | false | None |
-| public_rating | Enum ('Proven_Truth', 'In_Question', 'Not_True') | Public rating of the statement | false | false | None |
-| our_rating | Enum ('Proven_Truth', 'In_Question', 'Not_True') | Our rating of the statement | false | false | None |
+| public_rating | Enum ('Proven_Truth', 'In_Question', 'Not_True') | Public rating of the statement | false | false | 'In_Question' |
+| our_rating | Enum ('Proven_Truth', 'In_Question', 'Not_True') | Our rating of the statement | false | false | 'In_Question' |
 | created_at | Timestamp | Creation date and time | false | true | Current Timestamp |
 | updated_at | Timestamp | Last update date and time | false | true | Current Timestamp |
 
@@ -34,7 +34,7 @@ Below are the database and server designs for the various components of [info-di
 | user_id | Integer (Foreign Key) | Identifier for the user who created the proposal | false | true | None |
 | title | Text | Title of the proposal | false | true | None |
 | description | Text | Detailed description of the proposal | false | true | None |
-| status | Enum ('Under_Review', 'Rejected', 'Active', 'Completed') | Status of the proposal | false | false | 'Active' |
+| status | Enum ('Under_Review', 'Rejected', 'Active', 'Completed') | Status of the proposal | false | false | 'Under_Review' |
 | yeas | Integer | Number of affirmative votes | false | true | 0 |
 | nays | Integer | Number of negative votes | false | true | 0 |
 | created_at | Timestamp | Creation date and time | false | true | Current Timestamp |
@@ -47,8 +47,8 @@ Below are the database and server designs for the various components of [info-di
 | organization_id | Integer (Foreign Key) | Identifier for the organization running the campaign | false | true | None |
 | title | Text | Title of the campaign | false | true | None |
 | description | Text | Detailed description of the campaign | false | true | None |
-| status | Enum ('Under_Review', 'Rejected', 'Active', 'Completed') | Status of the campaign | false | false | 'Under-Review' |
-| goal_amount | Decimal | Funding goal for the campaign | false | true | None |
+| status | Enum ('Under_Review', 'Rejected', 'Active', 'Completed') | Status of the campaign | false | false | 'Under_Review' |
+| goal_amount | Decimal | Funding goal for the campaign | false | true | 0.00 |
 | current_amount | Decimal | Current amount raised | false | true | 0.00 |
 | start_date | Date | Start date of the campaign | false | true | None |
 | end_date | Date | End date of the campaign | false | false | None |
