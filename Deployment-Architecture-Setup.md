@@ -1,5 +1,3 @@
-Setup Steps
-
 # Step 1: Set Up an EKS Cluster on AWS
 1. Create an EKS Cluster:
    * You can create an EKS cluster using the AWS Management Console, AWS CLI, or eksctl (a simple CLI tool for creating clusters on EKS).
